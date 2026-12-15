@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="LabDesk.API/LabDesk.API.csproj" />
+  <Project Path="LabDesk.Application/LabDesk.Application.csproj" />
+  <Project Path="LabDesk.Domain/LabDesk.Domain.csproj" />
+  <Project Path="LabDesk.Infrastructure/LabDesk.Infrastructure.csproj" />
+  <Project Path="LabDesk.UnitTests/LabDesk.UnitTests.csproj" />
+</Solution>
