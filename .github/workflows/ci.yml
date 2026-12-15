@@ -1,0 +1,12 @@
+name: CI
+on: [push, pull_request]        # khi nào chạy
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest      # mượn một máy Linux của GitHub
+    steps:
+      - uses: actions/checkout@v4        # tải mã của em về máy đó
+      - uses: actions/setup-dotnet@v4    # cài .NET
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build LabDesk.slnx
+      - run: dotnet test LabDesk.UnitTests --collect:"XPlat Code Coverage"
