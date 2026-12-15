@@ -7,7 +7,7 @@ public class LabRoom
     public string Building { get; private set; } = "";
     public int Capacity { get; private set; }
 
-    private LabRoom() { } // cho EF Core
+    private LabRoom() { } 
 
     public LabRoom(string roomCode, string building, int capacity)
     {
