@@ -1,0 +1,27 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: labdesk-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "LabDesk@StrongPassword123"
+    ports:
+      - "1433:1433"
+    volumes:
+      - labdesk_sql_data:/var/opt/mssql
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: labdesk-api
+    depends_on:
+      - sqlserver
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=LabDeskDb;User Id=sa;Password=LabDesk@StrongPassword123;TrustServerCertificate=True;"
+    ports:
+      - "5057:8080"
+
+volumes:
+  labdesk_sql_data:
